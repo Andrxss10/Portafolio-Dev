@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio profesional de desarrollador backend — Python, JavaScript, APIs REST, Docker, SQL" />
+  <title>Dev Portfolio — Backend Engineer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Call styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Sora', 'sans-serif'],
+          },
+          colors: {
+            bg:      '#080d14',
+            surface: '#0d1520',
+            card:    '#111c2d',
+            border:  '#1e2f45',
+            cyan:    '#00e5ff',
+            blue:    '#0ea5e9',
+            muted:   '#4a6785',
+            text:    '#c8d8e8',
+            bright:  '#edf4fc',
+          },
+          boxShadow: {
+            glow:  '0 0 30px rgba(0,229,255,0.12)',
+            card:  '0 4px 40px rgba(0,0,0,0.5)',
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="grid-bg">
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║              NAVIGATION                  ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<nav id="navbar" aria-label="Navigation principale">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="font-mono text-sm font-bold text-cyan tracking-widest">
+      <span class="text-muted">&lt;</span>dev<span class="text-muted">/&gt;</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"      class="nav-link">sobre mí</a>
+      <a href="#skills"     class="nav-link">habilidades</a>
+      <a href="#projects"   class="nav-link">proyectos</a>
+      <a href="#experience" class="nav-link">experiencia</a>
+      <a href="#contact"    class="nav-link">contacto</a>
+    </div>
+
+    <!-- GitHub CTA -->
+    <a href="https://github.com/Andrxss10" target="_blank" rel="noopener"
+       class="hidden md:flex btn-outline py-2 px-4 text-xs" aria-label="Ver GitHub">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+      GitHub
+    </a>
+
+    <!-- Hamburger -->
+    <button id="menu-toggle" class="md:hidden text-muted hover:text-cyan transition-colors" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h18M3 6h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden border-t border-border px-6 py-4 space-y-3">
+    <a href="#about"      class="block nav-link py-1">sobre mí</a>
+    <a href="#skills"     class="block nav-link py-1">habilidades</a>
+    <a href="#projects"   class="block nav-link py-1">proyectos</a>
+    <a href="#experience" class="block nav-link py-1">experiencia</a>
+    <a href="#contact"    class="block nav-link py-1">contacto</a>
+  </div>
+</nav>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║               HERO SECTION               ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+
+  <!-- Glow orbs -->
+  <div class="glow-orb w-96 h-96 bg-cyan opacity-10 -top-20 -left-20" style="background:#00e5ff"></div>
+  <div class="glow-orb w-72 h-72 bg-blue opacity-8 bottom-20 right-10" style="background:#0ea5e9"></div>
+
+  <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-center w-full">
+
+    <!-- Left: Text -->
+    <div class="space-y-8">
+      <div class="space-y-2">
+        <p class="section-label">Backend Engineer</p>
+        <h1 class="text-5xl md:text-6xl xl:text-7xl font-bold text-bright leading-tight tracking-tight">
+          Jorge Andrés<br/>
+          <span style="color:#00e5ff">Ballen Ramírez</span>
+        </h1>
+      </div>
+
+      <!-- Typewriter subtitle -->
+      <div class="font-mono text-lg text-text overflow-hidden">
+        <span id="typed-text" style="border-right: 2px solid #00e5ff; padding-right: 2px;"></span>
+      </div>
+
+      <p class="text-text text-base leading-relaxed max-w-md">
+        Diseño y construyo sistemas backend escalables, APIs REST robustas y pipelines de datos eficientes.
+        Me enfoco en arquitectura limpia, código mantenible y soluciones que resuelven problemas reales.
+      </p>
+
+      <!-- Stats -->
+      <div class="flex gap-8 flex-wrap">
+        <div class="stat-box">
+          <div class="text-3xl font-bold text-bright">3+</div>
+          <div class="text-sm text-muted font-mono">Proyectos</div>
+        </div>
+        <div class="stat-box">
+          <div class="text-3xl font-bold text-bright">5+</div>
+          <div class="text-sm text-muted font-mono">Tecnologías</div>
+        </div>
+        <div class="stat-box">
+          <div class="text-3xl font-bold text-bright">REST</div>
+          <div class="text-sm text-muted font-mono">APIs diseñadas</div>
+        </div>
+      </div>
+
+      <!-- CTA buttons -->
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Ver proyectos
+        </a>
+        <a href="#contact" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Contacto
+        </a>
+        <a href="https://github.com/Andrxss10" target="_blank" rel="noopener" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Terminal window -->
+    <div class="reveal hidden lg:block">
+      <div class="terminal shadow-card">
+        <div class="terminal-bar">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span class="font-mono text-xs text-muted ml-3">andresballen527@gmail.com ~ $</span>
+        </div>
+        <div class="p-6 font-mono text-sm space-y-3 text-text leading-relaxed">
+          <div><span class="text-muted">$</span> <span class="text-cyan">python</span> <span class="text-bright">profile.py</span></div>
+          <div class="text-muted"># Cargando perfil...</div>
+          <div class="mt-2">
+            <span class="text-blue">name</span><span class="text-muted"> = </span><span class="text-green-400">"Jorge Andrés Ballen Ramírez"</span>
+          </div>
+          <div>
+            <span class="text-blue">role</span><span class="text-muted"> = </span><span class="text-green-400">"Backend Engineer"</span>
+          </div>
+          <div>
+            <span class="text-blue">stack</span><span class="text-muted"> = </span>[<span class="text-green-400">"Python"</span>, <span class="text-green-400">"Flask"</span>, <span class="text-green-400">"JavaScript"</span>, <span class="text-green-400">"Node.js"</span>,
+            <span class="text-green-400">"Express"</span>, <span class="text-green-400">"Kotlin"</span>]
+          </div>
+          <div>
+            <span class="text-blue">databases</span><span class="text-muted"> = </span>[<span class="text-green-400">"MySQL"</span>, <span class="text-green-400">"PostgreSQL"</span>]
+          </div>
+          <div>
+            <span class="text-blue">containers</span><span class="text-muted"> = </span><span class="text-green-400">"Docker"</span>
+          </div>
+          <div class="mt-3 text-muted">
+            <span class="text-cyan">✓</span> <span class="text-bright">Disponible para colaborar</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-muted">$</span>
+            <span class="w-2 h-4 bg-cyan inline-block" style="animation: blink 1s step-end infinite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="mt-4 flex gap-3 justify-end flex-wrap">
+        <span class="tag">🐍 JavaScript</span>
+        <span class="tag">🐍 Python</span>
+        <span class="tag">⚙️ Express</span>
+        <span class="tag">🐳 Docker</span>
+        <span class="tag">🗄️ MySQL</span>
+        <span class="tag">📱 Kotlin</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-40">
+    <span class="font-mono text-xs text-muted">scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a6785" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║              ABOUT SECTION               ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<section id="about" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Left: Visual -->
+    <div class="reveal space-y-6">
+      <!-- Avatar placeholder with geometric design -->
+      <div class="relative w-72 mx-auto lg:mx-0">
+        <div class="w-72 h-72 rounded-2xl overflow-hidden border border-border relative"
+             style="background: linear-gradient(135deg, #0d1520 0%, #111c2d 100%);">
+          <!-- Geometric pattern -->
+          <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 288 288" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="144" cy="144" r="80" stroke="#00e5ff" stroke-width="1"/>
+            <circle cx="144" cy="144" r="50" stroke="#0ea5e9" stroke-width="0.5"/>
+            <line x1="64" y1="144" x2="224" y2="144" stroke="#00e5ff" stroke-width="0.5"/>
+            <line x1="144" y1="64" x2="144" y2="224" stroke="#00e5ff" stroke-width="0.5"/>
+            <rect x="100" y="100" width="88" height="88" stroke="#00e5ff" stroke-width="0.5" transform="rotate(45 144 144)"/>
+          </svg>
+          <!-- Initials -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-7xl font-bold text-bright opacity-90" style="font-family: 'Sora', sans-serif;">AB</span>
+          </div>
+        </div>
+        <!-- Decorative corner -->
+        <div class="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-cyan opacity-40 rounded-tr-lg"></div>
+        <div class="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-cyan opacity-40 rounded-bl-lg"></div>
+      </div>
+
+      <!-- Mini stats -->
+      <div class="grid grid-cols-2 gap-4 max-w-xs">
+        <div class="skill-card text-center">
+          <div class="text-2xl font-bold text-bright">JS   Python</div>
+          <div class="text-xs text-muted font-mono mt-1">Back End</div>
+        </div>
+        <div class="skill-card text-center">
+          <div class="text-2xl font-bold text-bright">REST</div>
+          <div class="text-xs text-muted font-mono mt-1">API Design</div>
+        </div>
+        <div class="skill-card text-center">
+          <div class="text-2xl font-bold text-bright">SQL</div>
+          <div class="text-xs text-muted font-mono mt-1">Bases de datos</div>
+        </div>
+        <div class="skill-card text-center">
+          <div class="text-2xl font-bold text-bright">Git</div>
+          <div class="text-xs text-muted font-mono mt-1">Control versiones</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Bio -->
+    <div class="reveal space-y-6">
+      <p class="section-label">// sobre mí</p>
+      <h2 class="text-4xl font-bold text-bright">Ingeniería de software,<br/>no solo código.</h2>
+
+      <p class="text-text leading-relaxed">
+        Soy desarrollador backend con sólida orientación a la <strong class="text-bright">arquitectura por capas</strong>,
+        diseño de <strong class="text-bright">APIs REST</strong> y modelado de datos eficiente.
+        Mi enfoque combina buenas prácticas de ingeniería de software con capacidad analítica,
+        lo que me permite construir sistemas confiables y bien estructurados.
+      </p>
+
+      <p class="text-text leading-relaxed">
+        Mi dominio de <strong class="text-bright">Python</strong> abarca desde el desarrollo web con Flask
+        hasta el análisis de datos con Pandas, NumPy y Matplotlib. En el ecosistema JavaScript,
+        trabajo con <strong class="text-bright">Node.js y Express</strong> para construir servicios rápidos y escalables.
+      </p>
+
+      <p class="text-text leading-relaxed">
+        Aplico buenas prácticas de <strong class="text-bright">DevOps básico</strong> usando Docker para contenerizar servicios,
+        entornos virtuales para aislar dependencias y Git para un control de versiones riguroso.
+        Entiendo que el software de calidad se construye con proceso, no solo con código.
+      </p>
+
+      <!-- Principles -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-start gap-3">
+          <span class="text-cyan font-mono text-sm mt-0.5">→</span>
+          <span class="text-text text-sm">Código limpio, legible y orientado al mantenimiento</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-cyan font-mono text-sm mt-0.5">→</span>
+          <span class="text-text text-sm">Separación de responsabilidades y arquitectura por capas</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-cyan font-mono text-sm mt-0.5">→</span>
+          <span class="text-text text-sm">APIs documentadas, predecibles y bien estructuradas</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-cyan font-mono text-sm mt-0.5">→</span>
+          <span class="text-text text-sm">Resolución de problemas con enfoque analítico y datos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║             SKILLS SECTION               ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<section id="skills" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="text-center mb-16 reveal">
+    <p class="section-label mb-3">// habilidades</p>
+    <h2 class="text-4xl font-bold text-bright">Stack Técnico</h2>
+    <p class="text-text mt-3 max-w-xl mx-auto">Tecnologías y herramientas con las que diseño, construyo y despliego soluciones.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+    <!-- Backend -->
+    <div class="skill-card reveal space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded flex items-center justify-center" style="background:rgba(0,229,255,0.1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-bright">Backend</h3>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">API REST</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Arquitectura por Capas</span>
+      </div>
+    </div>
+
+    <!-- Databases -->
+    <div class="skill-card reveal space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded flex items-center justify-center" style="background:rgba(14,165,233,0.1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-bright">Bases de Datos</h3>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="tag">MySQL</span>
+        <span class="tag">SQL Server</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">SQL</span>
+        <span class="tag">ORM (SQLAlchemy)</span>
+        <span class="tag">Migraciones</span>
+        <span class="tag">Query Optimization</span>
+      </div>
+    </div>
+
+    <!-- Data Science -->
+    <div class="skill-card reveal space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded flex items-center justify-center" style="background:rgba(0,229,255,0.1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-bright">Ciencia de Datos</h3>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Jupyter</span>
+        <span class="tag">Análisis de Datos</span>
+      </div>
+    </div>
+
+    <!-- DevOps -->
+    <div class="skill-card reveal space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded flex items-center justify-center" style="background:rgba(14,165,233,0.1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-bright">DevOps Básico</h3>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="tag">Docker</span>
+        <span class="tag">docker-compose</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Linux CLI</span>
+        <span class="tag">Entornos Virtuales</span>
+        <span class="tag">Bash</span>
+        <span class="tag">POO</span>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="skill-card reveal space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded flex items-center justify-center" style="background:rgba(0,229,255,0.1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-bright">Herramientas</h3>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="tag">VS Code</span>
+        <span class="tag">Android Studio</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Jupyter</span>
+        <span class="tag">npm</span>
+        <span class="tag">venv / pip</span>
+      </div>
+    </div>
+
+    <!-- Frontend knowledge -->
+    <div class="skill-card reveal space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded flex items-center justify-center" style="background:rgba(14,165,233,0.1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-bright">Conocimientos Frontend</h3>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript ES6+</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">EJS</span>
+        <span class="tag">Responsive Design</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║            PROJECTS SECTION              ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<section id="projects" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="text-center mb-16 reveal">
+    <p class="section-label mb-3">// proyectos</p>
+    <h2 class="text-4xl font-bold text-bright">Proyectos Destacados</h2>
+    <p class="text-text mt-3 max-w-xl mx-auto">Sistemas construidos con arquitectura limpia, APIs bien definidas y buenas prácticas de ingeniería.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+    <!-- Project 1: BossBudget -->
+    <article class="project-card reveal" aria-label="Proyecto: BossBudget - App de presupuesto">
+      <!-- Visual header -->
+      <div class="h-40 relative overflow-hidden flex items-center justify-center"
+           style="background: linear-gradient(135deg, #0a1628, #0d2040);">
+        <svg class="opacity-30 absolute inset-0 w-full h-full" viewBox="0 0 360 160">
+          <rect x="20" y="20" width="80" height="120" rx="4" stroke="#00e5ff" stroke-width="0.5" fill="none"/>
+          <rect x="120" y="40" width="80" height="100" rx="4" stroke="#00e5ff" stroke-width="0.5" fill="none"/>
+          <rect x="220" y="10" width="80" height="130" rx="4" stroke="#00e5ff" stroke-width="0.5" fill="none"/>
+          <line x1="60" y1="80" x2="160" y2="80" stroke="#00e5ff" stroke-width="0.3" stroke-dasharray="4"/>
+        </svg>
+        <div class="relative text-center">
+          <div class="text-4xl mb-1">💰</div>
+          <span class="tag text-xs">App Móvil y Web</span>
+        </div>
+        <!-- Architecture badge -->
+        <div class="absolute top-3 right-3 bg-bg/80 border border-border rounded px-2 py-1">
+          <span class="font-mono text-xs text-cyan">API por Capas</span>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <h3 class="font-bold text-bright text-lg">BossBudget</h3>
+        <p class="text-text text-sm leading-relaxed">
+          Aplicación de gestión de presupuestos personales (móvil y web). 
+          La API, construida con Node.js, Express, sigue una arquitectura por capas. 
+          Utiliza MySQL para la persistencia, JWT para manejo de tokens y sesiones, y Nodemailer para notificaciones. El frontend web está desarrollado con Tailwind, HTML y EJS.
+        </p>
+        <!-- Architecture -->
+        <div class="text-xs font-mono text-muted bg-bg/60 rounded p-3 border border-border">
+          <div>Frontend Web → API (Capas) → DB</div>
+          <div class="text-cyan mt-1">Node.js · Express · MySQL · JWT · Tailwind</div>
+        </div>
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Tailwind</span>
+          <span class="tag">EJS</span>
+        </div>
+        <!-- CTA -->
+        <a href="https://github.com/BossBudgetProyect/BossBudgetAPI.git" target="_blank" rel="noopener"
+           class="btn-outline w-full justify-center py-2 text-xs mt-2" aria-label="Ver repositorio en GitHub">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          Ver repositorio
+        </a>
+      </div>
+    </article>
+
+    <!-- Project 2: Biblioteca Web (Flask) -->
+    <article class="project-card reveal" aria-label="Proyecto: API Biblioteca con Flask">
+      <div class="h-40 relative overflow-hidden flex items-center justify-center"
+           style="background: linear-gradient(135deg, #0a1a0f, #0d2a18);">
+        <svg class="opacity-30 absolute inset-0 w-full h-full" viewBox="0 0 360 160">
+          <polyline points="20,130 80,90 140,110 200,50 260,70 320,30" stroke="#00e5ff" stroke-width="1" fill="none"/>
+          <circle cx="80" cy="90" r="4" fill="#00e5ff" opacity="0.5"/>
+          <circle cx="200" cy="50" r="4" fill="#00e5ff" opacity="0.5"/>
+          <circle cx="320" cy="30" r="4" fill="#00e5ff" opacity="0.5"/>
+        </svg>
+        <div class="relative text-center">
+          <div class="text-4xl mb-1">📚</div>
+          <span class="tag text-xs">API Flask</span>
+        </div>
+        <div class="absolute top-3 right-3 bg-bg/80 border border-border rounded px-2 py-1">
+          <span class="font-mono text-xs text-cyan">Capas + ORM</span>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <h3 class="font-bold text-bright text-lg">API de Biblioteca</h3>
+        <p class="text-text text-sm leading-relaxed">
+          API RESTful para la gestión de una biblioteca web. Desarrollada en Python con Flask, 
+          sigue una arquitectura por capas. Utiliza SQLite con un ORM interno para la persistencia 
+          e implementa autenticación y autorización mediante JWT.
+        </p>
+        <div class="text-xs font-mono text-muted bg-bg/60 rounded p-3 border border-border">
+          <div>Presentación → Negocio → Datos (ORM)</div>
+          <div class="text-cyan mt-1">Python · Flask · SQLite · JWT · ORM Interno</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag">Python</span>
+          <span class="tag">Flask</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">JWT</span>
+          <span class="tag">ORM</span>
+        </div>
+        <a href="https://github.com/jandresbramirez/LibraryAPI.git" target="_blank" rel="noopener"
+           class="btn-outline w-full justify-center py-2 text-xs mt-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          Ver repositorio
+        </a>
+      </div>
+    </article>
+
+    <!-- Project 3: App Móvil (En curso) -->
+    <article class="project-card reveal" aria-label="Proyecto: App Móvil con Docker y Kotlin (en curso)">
+      <div class="h-40 relative overflow-hidden flex items-center justify-center"
+           style="background: linear-gradient(135deg, #140a1a, #200d28);">
+        <svg class="opacity-20 absolute inset-0 w-full h-full" viewBox="0 0 360 160">
+          <rect x="140" y="20" width="80" height="60" rx="8" stroke="#00e5ff" stroke-width="1" fill="none"/>
+          <path d="M155 80 L155 110 L205 110 L205 80" stroke="#00e5ff" stroke-width="0.5" fill="none"/>
+          <circle cx="180" cy="50" r="15" stroke="#00e5ff" stroke-width="0.5" fill="none"/>
+        </svg>
+        <div class="relative text-center">
+          <div class="text-4xl mb-1">📱</div>
+          <span class="tag text-xs">App Móvil (WIP)</span>
+        </div>
+        <div class="absolute top-3 right-3 bg-bg/80 border border-border rounded px-2 py-1">
+          <span class="font-mono text-xs text-cyan">Docker · Kotlin</span>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <h3 class="font-bold text-bright text-lg">App Móvil (Semestre en curso)</h3>
+        <p class="text-text text-sm leading-relaxed">
+          Proyecto universitario en desarrollo. Consiste en una aplicación móvil cuyo backend es 
+          una API por capas construida con Node.js, Express y JWT, contenerizada con Docker. 
+          El frontend móvil está siendo desarrollado en Kotlin con Android Studio.
+        </p>
+        <div class="text-xs font-mono text-muted bg-bg/60 rounded p-3 border border-border">
+          <div>Móvil (Kotlin) ↔ API (Node.js/Express) ↔ DB</div>
+          <div class="text-cyan mt-1">Node.js · Express · JWT · Docker · Kotlin · Android Studio</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Android Studio</span>
+        </div>
+        <a href="https://github.com/jandresbramirez/AurexFinanceAPI.git" target="_blank" rel="noopener"
+           class="btn-outline w-full justify-center py-2 text-xs mt-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          Ver repositorio
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║           EXPERIENCE SECTION             ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<section id="experience" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="text-center mb-16 reveal">
+    <p class="section-label mb-3">// experiencia técnica</p>
+    <h2 class="text-4xl font-bold text-bright">Áreas de Especialización</h2>
+    <p class="text-text mt-3 max-w-xl mx-auto">Capacidades técnicas desarrolladas a través de proyectos reales y estudio profundo.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- API Design -->
+    <div class="skill-card reveal space-y-4">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+             style="background:rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-bright text-lg">Diseño de APIs REST</h3>
+          <p class="text-text text-sm mt-2 leading-relaxed">
+            Diseño de APIs siguiendo principios REST: endpoints semánticamente correctos,
+            versionado, manejo de errores HTTP estándar, autenticación JWT y documentación clara.
+            Experiencia con Flask-RESTful y Express Router.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="tag">REST</span>
+            <span class="tag">JWT</span>
+            <span class="tag">HTTP Standards</span>
+            <span class="tag">Versioning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DB Integration -->
+    <div class="skill-card reveal space-y-4">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+             style="background:rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-bright text-lg">Integración de Bases de Datos</h3>
+          <p class="text-text text-sm mt-2 leading-relaxed">
+            Conexión y gestión de bases de datos relacionales con ORM (SQLAlchemy) y queries SQL nativas.
+            Optimización de consultas, indexación y gestión de migraciones con herramientas como Alembic.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="tag">SQLAlchemy</span>
+            <span class="tag">Alembic</span>
+            <span class="tag">Query Optimization</span>
+            <span class="tag">Migrations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Modeling -->
+    <div class="skill-card reveal space-y-4">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+             style="background:rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-bright text-lg">Modelado de Datos</h3>
+          <p class="text-text text-sm mt-2 leading-relaxed">
+            Diseño de esquemas relacionales normalizados, definición de entidades y relaciones,
+            modelado conceptual y lógico. Aplicación de formas normales para garantizar integridad y eficiencia.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="tag">ER Diagrams</span>
+            <span class="tag">Normalization</span>
+            <span class="tag">Constraints</span>
+            <span class="tag">Indexes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Docker -->
+    <div class="skill-card reveal space-y-4">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+             style="background:rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-bright text-lg">Contenerización con Docker</h3>
+          <p class="text-text text-sm mt-2 leading-relaxed">
+            Empaquetado de servicios backend en contenedores reproducibles. Creación de Dockerfiles optimizados,
+            docker-compose para entornos multi-servicio y gestión de variables de entorno.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="tag">Dockerfile</span>
+            <span class="tag">docker-compose</span>
+            <span class="tag">Env vars</span>
+            <span class="tag">Volumes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="skill-card reveal space-y-4 md:col-span-2">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+             style="background:rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="font-bold text-bright text-lg">Arquitectura por Capas & Buenas Prácticas</h3>
+          <p class="text-text text-sm mt-2 leading-relaxed">
+            Aplicación consistente de arquitectura por capas (Presentación → Negocio → Datos), separación de responsabilidades,
+            principios SOLID y patrones como Repository y Service Layer. Código orientado a la mantenibilidad,
+            testabilidad y extensibilidad a largo plazo.
+          </p>
+          <div class="grid sm:grid-cols-4 gap-3 mt-4">
+            <div class="bg-bg/60 border border-border rounded p-3 text-center">
+              <div class="text-cyan font-mono text-xs mb-1">Routes</div>
+              <div class="text-muted text-xs">Presentación</div>
+            </div>
+            <div class="bg-bg/60 border border-border rounded p-3 text-center">
+              <div class="text-cyan font-mono text-xs mb-1">Services</div>
+              <div class="text-muted text-xs">Lógica de negocio</div>
+            </div>
+            <div class="bg-bg/60 border border-border rounded p-3 text-center">
+              <div class="text-cyan font-mono text-xs mb-1">Repository</div>
+              <div class="text-muted text-xs">Acceso a datos</div>
+            </div>
+            <div class="bg-bg/60 border border-border rounded p-3 text-center">
+              <div class="text-cyan font-mono text-xs mb-1">Models</div>
+              <div class="text-muted text-xs">Entidades</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║             CONTACT SECTION              ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<section id="contact" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <p class="section-label mb-3">// contacto</p>
+      <h2 class="text-4xl font-bold text-bright">Hablemos</h2>
+      <p class="text-text mt-3">¿Tienes un proyecto, consulta técnica o propuesta? Escríbeme.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Form -->
+      <div class="reveal">
+        <form id="contact-form" class="space-y-4" novalidate aria-label="Formulario de contacto">
+          <div>
+            <label for="name" class="block text-sm text-muted font-mono mb-2">nombre *</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Tu nombre" required autocomplete="name"/>
+          </div>
+          <div>
+            <label for="email" class="block text-sm text-muted font-mono mb-2">email *</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required autocomplete="email"/>
+          </div>
+          <div>
+            <label for="subject" class="block text-sm text-muted font-mono mb-2">asunto</label>
+            <input type="text" id="subject" name="subject" class="form-input" placeholder="Propuesta / Consulta técnica..."/>
+          </div>
+          <div>
+            <label for="message" class="block text-sm text-muted font-mono mb-2">mensaje *</label>
+            <textarea id="message" name="message" rows="5" class="form-input resize-none" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full justify-center" id="submit-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Enviar mensaje
+          </button>
+
+          <!-- Success message -->
+          <div id="form-success" class="hidden text-center py-4">
+            <div class="text-cyan font-mono text-sm">✓ Mensaje enviado — te respondo pronto.</div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Contact info -->
+      <div class="reveal space-y-6">
+        <div class="skill-card space-y-4">
+          <h3 class="font-bold text-bright font-mono text-sm">// canales directos</h3>
+
+          <a href="mailto:andresballen527@gmail.com"
+             class="flex items-center gap-3 text-text hover:text-cyan transition-colors group">
+            <div class="w-8 h-8 rounded flex items-center justify-center border border-border group-hover:border-cyan/40 transition-colors" style="background:#0d1520">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <span class="text-sm">andresballen527@gmail.com</span>
+          </a>
+
+          <a href="https://github.com/Andrxss10" target="_blank" rel="noopener"
+             class="flex items-center gap-3 text-text hover:text-cyan transition-colors group">
+            <div class="w-8 h-8 rounded flex items-center justify-center border border-border group-hover:border-cyan/40 transition-colors" style="background:#0d1520">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </div>
+            <span class="text-sm">github.com/Andrxss10</span>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" rel="noopener"
+             class="flex items-center gap-3 text-text hover:text-cyan transition-colors group">
+            <div class="w-8 h-8 rounded flex items-center justify-center border border-border group-hover:border-cyan/40 transition-colors" style="background:#0d1520">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <span class="text-sm">linkedin.com/in/Andrxss10</span>
+          </a>
+        </div>
+
+        <!-- Availability indicator -->
+        <div class="skill-card">
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+            <span class="text-sm text-text font-mono">Disponible para nuevos proyectos</span>
+          </div>
+          <p class="text-xs text-muted mt-3 leading-relaxed">
+            Abierto a colaboraciones, proyectos freelance y oportunidades profesionales en desarrollo backend.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║               FOOTER                     ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<footer class="border-t border-border py-8 mt-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <span class="font-mono text-xs text-muted">
+      <span class="text-muted">&lt;</span>AB<span class="text-muted">/&gt;</span>
+      — Backend Engineer
+    </span>
+    <span class="font-mono text-xs text-muted">
+      Built with HTML · Tailwind CSS · JS
+    </span>
+    <div class="flex items-center gap-4">
+      <a href="https://github.com/Andrxss10" target="_blank" rel="noopener"
+         class="text-muted hover:text-cyan transition-colors" aria-label="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener"
+         class="text-muted hover:text-cyan transition-colors" aria-label="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
